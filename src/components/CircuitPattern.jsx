@@ -1,30 +1,32 @@
-import { m } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { EASE_OUT_SILK } from '../motion/tokens';
 
 /**
- * Restrained embossed circuit-line corner motif with micro digital nodes.
+ * Lightweight GPU-composited blueprint circuit filigree for card corners.
+ * Uses opacity + gentle transform instead of heavy per-frame SVG pathLength
+ * recalculations for smooth 60fps performance on mobile devices.
  */
 export function CircuitPattern({ className = '' }) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <m.svg
       className={`circuit-pattern ${className}`}
-      viewBox="0 0 240 180"
+      viewBox="0 0 240 160"
       aria-hidden="true"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 0.13 }}
-      transition={{ duration: 0.6, delay: 0.14, ease: EASE_OUT_SILK }}
+      initial={shouldReduceMotion ? { opacity: 0.2 } : { opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 0.2, scale: 1 }}
+      transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT_SILK }}
     >
-      <g fill="none" stroke="currentColor" strokeWidth="0.9">
-        <path d="M0 28h54v30h28m-82 42h30V78h38m24-78v36h34m-34 88h46v-34h30m54-60h-36v28h-27m80 68h-50v-28h-25M116 36v30h27v24m-63 8h26v34m-8-70h-28" />
-        <circle cx="54" cy="28" r="2.2" fill="currentColor" fillOpacity="0.25" />
-        <circle cx="82" cy="58" r="2.2" />
-        <circle cx="82" cy="78" r="2.2" fill="currentColor" fillOpacity="0.25" />
-        <circle cx="132" cy="36" r="2.2" />
-        <circle cx="118" cy="124" r="2.2" fill="currentColor" fillOpacity="0.25" />
-        <circle cx="173" cy="56" r="2.2" />
-        <circle cx="185" cy="124" r="2.2" />
-        <circle cx="143" cy="90" r="2.2" fill="currentColor" fillOpacity="0.25" />
-        <circle cx="98" cy="98" r="2.2" />
+      <g fill="none" stroke="currentColor" strokeWidth="1">
+        <path d="M0 28h54v30h28M0 100h30V78h38M92 0v36h34M92 124h46V90h30M210 30h-36v28h-27M224 126h-50V98h-25" />
+        <circle cx="54" cy="28" r="2.4" fill="currentColor" fillOpacity="0.32" />
+        <circle cx="82" cy="58" r="2.4" fill="currentColor" fillOpacity="0.32" />
+        <circle cx="68" cy="78" r="2.4" fill="currentColor" fillOpacity="0.32" />
+        <circle cx="126" cy="36" r="2.4" fill="currentColor" fillOpacity="0.32" />
+        <circle cx="168" cy="90" r="2.4" fill="currentColor" fillOpacity="0.32" />
+        <circle cx="147" cy="58" r="2.4" fill="currentColor" fillOpacity="0.32" />
+        <circle cx="149" cy="98" r="2.4" fill="currentColor" fillOpacity="0.32" />
       </g>
     </m.svg>
   );

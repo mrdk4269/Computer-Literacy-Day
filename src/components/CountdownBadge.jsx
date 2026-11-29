@@ -24,7 +24,7 @@ function getTimeRemaining() {
 const pad = (n) => String(n).padStart(2, '0');
 
 /**
- * Quiet, stationery-styled live countdown to 02/12/26.
+ * Monospace technical countdown badge for Direction B.
  */
 export function CountdownBadge() {
   const [time, setTime] = useState(getTimeRemaining);
@@ -40,7 +40,7 @@ export function CountdownBadge() {
     return (
       <div className="countdown-strip" aria-live="off">
         <span className="countdown-dot" aria-hidden="true" />
-        <span className="countdown-label">Celebrating today</span>
+        <span className="countdown-label">STATUS // LIVE TODAY</span>
       </div>
     );
   }
@@ -48,7 +48,7 @@ export function CountdownBadge() {
   if (time.status === 'past') {
     return (
       <div className="countdown-strip" aria-live="off">
-        <span className="countdown-label">Celebrated · 02/12/26</span>
+        <span className="countdown-label">ARCHIVE // 02.12.26</span>
       </div>
     );
   }
@@ -58,22 +58,22 @@ export function CountdownBadge() {
       className="countdown-strip"
       aria-label={`Countdown: ${time.days} days, ${time.hours} hours, ${time.minutes} minutes, ${time.seconds} seconds remaining`}
     >
-      <span className="countdown-prefix">In</span>
+      <span className="countdown-prefix">T-MINUS</span>
       <span className="countdown-units">
         <span>
-          <strong>{pad(time.days)}</strong>d
+          <strong>{pad(time.days)}</strong>D
         </span>
-        <i aria-hidden="true">·</i>
+        <i aria-hidden="true">:</i>
         <span>
-          <strong>{pad(time.hours)}</strong>h
+          <strong>{pad(time.hours)}</strong>H
         </span>
-        <i aria-hidden="true">·</i>
+        <i aria-hidden="true">:</i>
         <span>
-          <strong>{pad(time.minutes)}</strong>m
+          <strong>{pad(time.minutes)}</strong>M
         </span>
-        <i aria-hidden="true">·</i>
+        <i aria-hidden="true">:</i>
         <span>
-          <strong>{pad(time.seconds)}</strong>s
+          <strong>{pad(time.seconds)}</strong>S
         </span>
       </span>
     </div>

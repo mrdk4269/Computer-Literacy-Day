@@ -1,6 +1,6 @@
 /**
  * Shared Framer Motion timing curves, springs, and variants
- * for Interactive Foil Stationery choreography.
+ * for Direction B — Editorial Tech Broadsheet.
  */
 
 export const EASE_OUT_SILK = [0.22, 1, 0.36, 1];
@@ -76,7 +76,7 @@ export const invitationFrameVariants = {
 };
 
 export const invitationCoreVariants = {
-  hidden: { opacity: 0.7, y: 4 },
+  hidden: { opacity: 0.72, y: 4 },
   visible: {
     opacity: 1,
     y: 0,
@@ -98,5 +98,24 @@ export const cornerVariants = {
   visible: {
     opacity: 0.85,
     transition: { duration: 0.42, delay: 0.1, ease: EASE_OUT_SILK },
+  },
+};
+
+export const highlightsDrawerVariants = {
+  collapsed: {
+    height: 0,
+    opacity: 0,
+    transition: {
+      height: { duration: 0.26, ease: EASE_OUT_SILK },
+      opacity: { duration: 0.18, ease: EASE_OUT_SILK },
+    },
+  },
+  expanded: {
+    height: 'auto',
+    opacity: 1,
+    transition: {
+      height: { duration: 0.32, ease: EASE_OUT_SILK },
+      opacity: { duration: 0.26, delay: 0.06, ease: EASE_OUT_SILK },
+    },
   },
 };

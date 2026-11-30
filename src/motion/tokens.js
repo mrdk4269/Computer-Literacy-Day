@@ -93,14 +93,6 @@ export const invitationBodyVariants = {
   },
 };
 
-export const cornerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 0.85,
-    transition: { duration: 0.42, delay: 0.1, ease: EASE_OUT_SILK },
-  },
-};
-
 export const highlightsDrawerVariants = {
   collapsed: {
     height: 0,

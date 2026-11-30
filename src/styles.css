@@ -709,11 +709,12 @@ button {
     radial-gradient(ellipse at 8% 92%, rgba(186, 212, 253, 0.62) 0%, transparent 50%),
     radial-gradient(ellipse at 92% 90%, rgba(190, 215, 253, 0.56) 0%, transparent 52%),
     radial-gradient(ellipse at 50% 42%, #ffffff 0%, #f5f8ff 64%, #eaf1fe 100%);
-  border: 1.5px solid #2b4b8b;
+  border: 1.5px solid #2455c5;
   box-shadow:
     0 20px 44px rgba(4, 10, 24, 0.38),
+    0 0 0 1px rgba(14, 165, 233, 0.22),
     inset 0 0 0 5px #f7faff,
-    inset 0 0 0 6.5px #4e73b8;
+    inset 0 0 0 6.5px rgba(36, 85, 197, 0.55);
   text-align: center;
 }
 
@@ -731,7 +732,7 @@ button {
   position: absolute;
   inset: 11px;
   border-radius: 3px;
-  border: 1px solid rgba(43, 75, 139, 0.32);
+  border: 1px solid rgba(36, 85, 197, 0.28);
   pointer-events: none;
   z-index: 4;
 }
@@ -778,70 +779,76 @@ button {
   will-change: transform;
 }
 
-.corner {
+/* Option 2: PCB / Circuit-Trace Border Frame */
+.pcb-border-frame {
   position: absolute;
-  width: 13px;
-  height: 13px;
-  z-index: 5;
+  inset: 0;
   pointer-events: none;
-  border-color: #204287;
+  z-index: 5;
 }
 
-.corner::after {
-  content: "";
+.pcb-corner {
   position: absolute;
-  width: 3.5px;
-  height: 3.5px;
-  border-radius: 50%;
-  background: #1749e8;
+  width: clamp(46px, 9.5vw, 68px);
+  height: auto;
+  pointer-events: none;
 }
 
-.corner-tl {
-  top: 10px;
-  left: 10px;
-  border-top: 1.5px solid;
-  border-left: 1.5px solid;
+.pcb-corner-tl {
+  top: 5px;
+  left: 5px;
 }
 
-.corner-tl::after {
-  top: -2px;
-  left: -2px;
+.pcb-corner-tr {
+  top: 5px;
+  right: 5px;
 }
 
-.corner-tr {
-  top: 10px;
-  right: 10px;
-  border-top: 1.5px solid;
-  border-right: 1.5px solid;
+.pcb-corner-bl {
+  bottom: 5px;
+  left: 5px;
 }
 
-.corner-tr::after {
-  top: -2px;
-  right: -2px;
+.pcb-corner-br {
+  bottom: 5px;
+  right: 5px;
 }
 
-.corner-bl {
-  bottom: 10px;
-  left: 10px;
-  border-bottom: 1.5px solid;
-  border-left: 1.5px solid;
+.pcb-edge {
+  position: absolute;
+  pointer-events: none;
 }
 
-.corner-bl::after {
-  bottom: -2px;
-  left: -2px;
+.pcb-edge-top {
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(56%, 290px);
+  height: 15px;
 }
 
-.corner-br {
-  bottom: 10px;
-  right: 10px;
-  border-bottom: 1.5px solid;
-  border-right: 1.5px solid;
+.pcb-edge-bottom {
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(56%, 290px);
+  height: 15px;
 }
 
-.corner-br::after {
-  bottom: -2px;
-  right: -2px;
+.pcb-edge-left {
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: min(52%, 310px);
+}
+
+.pcb-edge-right {
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: min(52%, 310px);
 }
 
 .circuit-pattern {
@@ -858,10 +865,131 @@ button {
   left: 16px;
 }
 
+.circuit-top-right {
+  top: 18px;
+  right: 16px;
+}
+
 .circuit-bottom {
   right: 16px;
   bottom: 16px;
-  transform: rotate(180deg);
+}
+
+/* Subtle background technology illustrations & dot grids (top + middle only) */
+.tech-decorations {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tech-dot-grid {
+  position: absolute;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(36, 85, 197, 0.34) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(14, 165, 233, 0.28) 1.25px, transparent 1.25px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 22%, transparent 74%);
+  mask-image: radial-gradient(ellipse at center, #000 22%, transparent 74%);
+  opacity: 0.72;
+}
+
+.tech-dot-grid-top {
+  top: clamp(28px, 6%, 54px);
+  right: clamp(18px, 5%, 42px);
+  width: clamp(96px, 22vw, 154px);
+  height: clamp(76px, 16vw, 118px);
+}
+
+.tech-dot-grid-mid {
+  top: clamp(265px, 40%, 335px);
+  left: clamp(14px, 3%, 26px);
+  width: clamp(92px, 20vw, 144px);
+  height: clamp(98px, 20vw, 144px);
+}
+
+.tech-deco {
+  position: absolute;
+  height: auto;
+  color: #142542;
+  opacity: 0.58;
+  pointer-events: none;
+  transform: translate3d(var(--deco-x, 0px), var(--deco-y, 0px), 0)
+    rotate(var(--deco-rot, 0deg));
+}
+
+.tech-deco-nodes-top {
+  top: clamp(78px, 12.5%, 116px);
+  left: clamp(18px, 4.2%, 34px);
+  width: clamp(46px, 8.5vw, 62px);
+}
+
+.tech-deco-monitor {
+  top: clamp(118px, 18.5%, 158px);
+  right: clamp(16px, 3.6%, 28px);
+  width: clamp(48px, 9.2vw, 66px);
+}
+
+/* Staggered asymmetric middle pockets (never level left-to-right) */
+.tech-deco-mid-left-top {
+  top: clamp(248px, 35%, 290px);
+  left: clamp(14px, 3%, 24px);
+  width: clamp(44px, 8.2vw, 58px);
+}
+
+.tech-deco-mid-right-top {
+  top: clamp(304px, 43%, 352px);
+  right: clamp(16px, 3.5%, 28px);
+  width: clamp(40px, 7.6vw, 54px);
+}
+
+.tech-deco-mid-left-bottom {
+  top: clamp(428px, 59%, 476px);
+  left: clamp(18px, 4%, 32px);
+  width: clamp(42px, 7.8vw, 54px);
+}
+
+.tech-deco-mid-right-bottom {
+  top: clamp(402px, 55.5%, 448px);
+  right: clamp(14px, 3%, 24px);
+  width: clamp(46px, 8.6vw, 62px);
+}
+
+/* Bottom section corners (sitting cleanly over sky waves outside closing/footer) */
+.tech-deco-bottom-left {
+  bottom: clamp(22px, 4.2%, 38px);
+  left: clamp(18px, 4%, 34px);
+  width: clamp(36px, 7.5vw, 56px);
+}
+
+.tech-deco-bottom-right {
+  bottom: clamp(26px, 4.8%, 44px);
+  right: clamp(18px, 4%, 34px);
+  width: clamp(40px, 8.2vw, 60px);
+}
+
+/* Tiny scattered geometric sparks */
+.tech-deco-spark {
+  width: clamp(15px, 2.8vw, 20px);
+  opacity: 0.55;
+}
+
+.tech-deco-spark-1 {
+  top: clamp(68px, 10%, 96px);
+  right: clamp(78px, 14%, 110px);
+}
+
+.tech-deco-spark-2 {
+  top: clamp(354px, 49%, 398px);
+  left: clamp(34px, 6.2%, 52px);
+}
+
+.tech-deco-spark-3 {
+  bottom: clamp(88px, 13.5%, 118px);
+  right: clamp(38px, 7.5%, 64px);
 }
 
 /* Clean Ice-White Masthead */
@@ -892,15 +1020,17 @@ button {
   color: #2f4978;
 }
 
-.inv-school {
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: clamp(9.5px, 2.2vw, 11px);
-  font-weight: 600;
-  line-height: 1.7;
-  margin: 0 auto 4px;
-  color: #0e2447;
-  max-width: 32em;
+.inv-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 2px auto 6px;
+}
+
+.inv-college-logo {
+  display: block;
+  width: clamp(165px, 44vw, 226px);
+  height: auto;
+  object-fit: contain;
 }
 
 .ornament {
@@ -1210,7 +1340,7 @@ button {
 .highlights-list {
   list-style: none;
   margin: 0;
-  padding: 10px 14px 6px;
+  padding: 10px 14px 12px;
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -1248,88 +1378,10 @@ button {
   color: #2f4978;
 }
 
-.highlights-footnote {
-  margin: 2px 14px 10px;
-  font-family: var(--mono);
-  font-size: 9px;
-  color: #425b88;
-}
-
 .closing {
   font: italic 16.5px var(--serif);
   color: #162e57;
   margin: clamp(14px, 2vh, 18px) auto 0;
-}
-
-.card-actions {
-  margin-top: clamp(14px, 2.2vh, 20px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.action-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 9px 18px;
-  border-radius: 6px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.action-btn:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-
-.action-btn-primary {
-  border: 1px solid #6b9df7;
-  background: linear-gradient(180deg, #b8d3fe 0%, #a5c6fd 100%);
-  color: #0d2859;
-  box-shadow: 0 3px 10px rgba(23, 73, 232, 0.14);
-}
-
-.action-btn-primary:hover,
-.action-btn-primary:focus-visible,
-.action-btn-primary.is-saved {
-  background: #1749e8;
-  border-color: #1749e8;
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(23, 73, 232, 0.26);
-}
-
-.action-btn-ghost {
-  border: 1px solid #bfd3f6;
-  background: rgba(255, 255, 255, 0.88);
-  color: #0e2857;
-}
-
-.action-btn-ghost:hover,
-.action-btn-ghost:focus-visible {
-  border-color: #7ea7f2;
-  background: #e7f0fe;
-  color: #0c2246;
-}
-
-.action-icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
 }
 
 .bottom-flourish {
@@ -1402,10 +1454,6 @@ button {
     margin-top: 12px;
   }
 
-  .card-actions {
-    margin-top: 12px;
-  }
-
   .bottom-flourish {
     padding-top: 10px;
   }
@@ -1426,6 +1474,67 @@ button {
   .band-title {
     font-size: clamp(19px, 4.8vw, 26px);
     margin-bottom: 6px;
+  }
+}
+
+/* Narrower viewports (<= 639px): keep mid side margins clean and avoid text overlap */
+@media (max-width: 639px) {
+  .tech-deco-mid-left-top,
+  .tech-deco-mid-right-top,
+  .tech-deco-mid-left-bottom,
+  .tech-deco-mid-right-bottom,
+  .tech-deco-spark-2 {
+    display: none;
+  }
+
+  .tech-deco-nodes-top {
+    top: clamp(72px, 12%, 108px);
+    left: 16px;
+    width: clamp(38px, 7.8vw, 46px);
+    opacity: 0.5;
+  }
+
+  .tech-deco-monitor {
+    top: clamp(70px, 12%, 108px);
+    right: 16px;
+    width: clamp(40px, 8.4vw, 48px);
+    opacity: 0.5;
+  }
+
+  .tech-deco-bottom-left {
+    bottom: 18px;
+    left: 16px;
+    width: 34px;
+    opacity: 0.48;
+  }
+
+  .tech-deco-bottom-right {
+    bottom: 20px;
+    right: 16px;
+    width: 36px;
+    opacity: 0.48;
+  }
+
+  .tech-deco-spark-1,
+  .tech-deco-spark-3 {
+    display: none;
+  }
+}
+
+@media (max-height: 680px) {
+  .tech-deco-mid-left-bottom,
+  .tech-deco-mid-right-bottom,
+  .tech-deco-spark-3 {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .tech-deco-nodes-top,
+  .tech-deco-monitor,
+  .tech-deco-bottom-left,
+  .tech-deco-bottom-right {
+    display: none;
   }
 }
 
@@ -1455,17 +1564,6 @@ button {
 
   .detail-value {
     font-size: clamp(16px, 4.6vw, 20px);
-  }
-
-  .card-actions {
-    width: 100%;
-  }
-
-  .action-btn {
-    min-height: 44px;
-    padding: 10px 14px;
-    flex: 1 1 132px;
-    max-width: 210px;
   }
 
   .binary-burst-layer {

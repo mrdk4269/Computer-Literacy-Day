@@ -11,8 +11,9 @@ import {
 import { CircuitPattern } from './CircuitPattern';
 import { Ornament } from './Ornament';
 import { CountdownBadge } from './CountdownBadge';
+import { TechDecorations } from './TechDecorations';
+import { PcbBorderFrame } from './PcbBorderFrame';
 import {
-  cornerVariants,
   highlightsDrawerVariants,
   invitationBodyVariants,
   invitationCoreVariants,
@@ -21,22 +22,16 @@ import {
   SPRING_TILT,
 } from '../motion/tokens';
 
+const COLLEGE_LOGO_SRC = encodeURI('/collage logo/VS.png');
+
 const HIGHLIGHTS = [
-  {
-    code: '01',
-    title: 'Inaugural Address & Digital Pledge',
-    note: 'Opening welcome and reflections on everyday digital fluency.',
-  },
-  {
-    code: '02',
-    title: 'Technology & Creative Showcase',
-    note: 'Student demonstrations celebrating practical computing and creativity.',
-  },
-  {
-    code: '03',
-    title: 'Interactive Quiz & Closing Notes',
-    note: 'Collaborative knowledge session followed by vote of thanks.',
-  },
+  { code: '01', title: "Teachers' Address" },
+  { code: '02', title: 'Guess the Gadget' },
+  { code: '03', title: 'Riddle Challenge' },
+  { code: '04', title: 'Prompt Saga' },
+  { code: '05', title: 'Gaming Zone' },
+  { code: '06', title: 'Guess the Dialogue' },
+  { code: '07', title: 'Guess the Movie Song' },
 ];
 
 /**
@@ -162,7 +157,6 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
               : {
                   rotateX,
                   rotateY,
-                  transformStyle: 'preserve-3d',
                 }
           }
         >
@@ -197,7 +191,10 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
           )}
 
           <CircuitPattern className="circuit-top" />
-          <CircuitPattern className="circuit-bottom" />
+          <CircuitPattern className="circuit-top-right" mirrored />
+          <CircuitPattern className="circuit-bottom" rotated />
+
+          <TechDecorations />
 
           {/* Soft translucent sky-blue corner waves */}
           <svg
@@ -226,10 +223,7 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
             </defs>
           </svg>
 
-          <m.div className="corner corner-tl" variants={cornerVariants} />
-          <m.div className="corner corner-tr" variants={cornerVariants} />
-          <m.div className="corner corner-bl" variants={cornerVariants} />
-          <m.div className="corner corner-br" variants={cornerVariants} />
+          <PcbBorderFrame />
 
           {/* Clean Ice-White Masthead */}
           <m.header className="card-masthead-banner" variants={invitationCoreVariants}>
@@ -238,7 +232,13 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
               <span className="masthead-tag">CLD · VSBM</span>
             </div>
 
-            <p className="inv-school">Vikash School of Business Management</p>
+            <div className="inv-logo-wrap">
+              <img
+                className="inv-college-logo"
+                src={COLLEGE_LOGO_SRC}
+                alt="Vikash School of Business Management, Bargarh"
+              />
+            </div>
 
             <Ornament />
 
@@ -261,7 +261,7 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
               <span className="detail-divider" aria-hidden="true" />
               <div className="detail-item">
                 <span className="detail-label">VENUE //</span>
-                <strong className="detail-value">Galary Hall</strong>
+                <strong className="detail-value">Gallery Hall</strong>
               </div>
             </m.div>
 
@@ -346,7 +346,9 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
                 onClick={() => setHighlightsOpen((open) => !open)}
               >
                 <span className="highlights-toggle-left">
-                  <span className="highlights-code">03 SESSIONS</span>
+                  <span className="highlights-code">
+                    {String(HIGHLIGHTS.length).padStart(2, '0')} SESSIONS
+                  </span>
                   <span className="highlights-heading">Program Highlights</span>
                 </span>
                 <m.svg
@@ -383,14 +385,11 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
                           <span className="highlight-index">{item.code}</span>
                           <div className="highlight-copy">
                             <strong>{item.title}</strong>
-                            <span>{item.note}</span>
+                            {item.note && <span>{item.note}</span>}
                           </div>
                         </li>
                       ))}
                     </ul>
-                    <p className="highlights-footnote">
-                      Final session sequence subject to campus announcement.
-                    </p>
                   </m.div>
                 )}
               </AnimatePresence>

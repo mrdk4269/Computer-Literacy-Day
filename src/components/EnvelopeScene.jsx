@@ -7,8 +7,8 @@ import {
   SPRING_TACTILE,
 } from '../motion/tokens';
 
-const HOLD_DURATION_MS = 520;
-const TAP_THRESHOLD_MS = 240;
+const HOLD_DURATION_MS = 1500;
+const EARLY_RELEASE_HINT_MS = 1800;
 
 /**
  * Deterministic binary bit trajectories radiating cleanly from the fingerprint seal
@@ -86,7 +86,7 @@ function FingerprintGlyph() {
 
 /**
  * Direction B Sealed Envelope with Biometric Fingerprint Seal:
- * Press & hold your finger (or quick tap / press Enter) on the cobalt
+ * Press & hold your finger for 1.5s (or press Enter/Space) on the cobalt
  * fingerprint seal to scan, verify, unwrap the belly-band, and open the
  * 3D broadsheet envelope.
  */
@@ -100,11 +100,12 @@ export function EnvelopeScene({
   const [scope, animate] = useAnimate();
   const [flapBehindCard, setFlapBehindCard] = useState(false);
   const [scanState, setScanState] = useState('idle'); // 'idle' | 'scanning' | 'verified'
+  const [showHoldHint, setShowHoldHint] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const isSealed = stage === 'sealed';
 
   const holdTimerRef = useRef(null);
-  const pointerDownAtRef = useRef(0);
+  const hintTimerRef = useRef(null);
   const unlockedRef = useRef(false);
 
   const clearTimers = useCallback(() => {
@@ -112,12 +113,17 @@ export function EnvelopeScene({
       window.clearTimeout(holdTimerRef.current);
       holdTimerRef.current = null;
     }
+    if (hintTimerRef.current) {
+      window.clearTimeout(hintTimerRef.current);
+      hintTimerRef.current = null;
+    }
   }, []);
 
   const triggerUnlock = useCallback(() => {
     if (unlockedRef.current || !isSealed) return;
     unlockedRef.current = true;
     clearTimers();
+    setShowHoldHint(false);
     setScanState('verified');
     onOpen();
   }, [clearTimers, isSealed, onOpen]);
@@ -126,6 +132,7 @@ export function EnvelopeScene({
     if (stage === 'sealed') {
       unlockedRef.current = false;
       setScanState('idle');
+      setShowHoldHint(false);
       setFlapBehindCard(false);
     }
   }, [stage]);
@@ -146,7 +153,7 @@ export function EnvelopeScene({
       return;
     }
 
-    pointerDownAtRef.current = performance.now();
+    setShowHoldHint(false);
     setScanState('scanning');
     clearTimers();
     holdTimerRef.current = window.setTimeout(() => {
@@ -154,28 +161,23 @@ export function EnvelopeScene({
     }, HOLD_DURATION_MS);
   };
 
-  const handlePointerUp = () => {
+  const resetHoldWithHint = () => {
     if (!isSealed || unlockedRef.current || scanState !== 'scanning') return;
-    const elapsed = performance.now() - pointerDownAtRef.current;
-
-    if (elapsed < TAP_THRESHOLD_MS) {
-      // Quick tap/click completes the biometric sweep smoothly instead of failing
-      clearTimers();
-      holdTimerRef.current = window.setTimeout(() => {
-        triggerUnlock();
-      }, 240);
-      return;
-    }
-
-    // Released mid-hold after threshold: reset cleanly
     clearTimers();
     setScanState('idle');
+    setShowHoldHint(true);
+    hintTimerRef.current = window.setTimeout(() => {
+      setShowHoldHint(false);
+    }, EARLY_RELEASE_HINT_MS);
+  };
+
+  const handlePointerUp = () => {
+    resetHoldWithHint();
   };
 
   const handlePointerCancel = () => {
     if (!isSealed || unlockedRef.current) return;
-    clearTimers();
-    setScanState('idle');
+    resetHoldWithHint();
   };
 
   const handleKeyDown = (e) => {
@@ -189,11 +191,12 @@ export function EnvelopeScene({
         triggerUnlock();
         return;
       }
+      setShowHoldHint(false);
       setScanState('scanning');
       clearTimers();
       holdTimerRef.current = window.setTimeout(() => {
         triggerUnlock();
-      }, 320);
+      }, HOLD_DURATION_MS);
     }
   };
 
@@ -332,7 +335,9 @@ export function EnvelopeScene({
       ? 'VERIFIED · OPENING'
       : scanState === 'scanning'
         ? 'SCANNING FINGERPRINT...'
-        : 'PLACE FINGER ON SEAL TO OPEN';
+        : showHoldHint
+          ? 'HOLD SEAL FOR 1.5s TO OPEN'
+          : 'HOLD FINGER ON SEAL TO OPEN';
 
   return (
     <m.section
@@ -365,7 +370,7 @@ export function EnvelopeScene({
               <h2>Computer Literacy Day</h2>
               <span className="card-rule short" />
               <p className="card-date">02/12/26</p>
-              <p className="card-venue">Galary Hall</p>
+              <p className="card-venue">Gallery Hall</p>
             </div>
           </div>
 
@@ -409,7 +414,7 @@ export function EnvelopeScene({
                   />
                   <circle cx="14" cy="11.5" r="2.2" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
-                <span>02.12.26 · GALARY HALL</span>
+                <span>02.12.26 · GALLERY HALL</span>
               </span>
             </div>
           </div>
@@ -419,11 +424,12 @@ export function EnvelopeScene({
             type="button"
             className={`wax-seal-button${scanState === 'scanning' ? ' is-scanning' : ''}${scanState === 'verified' ? ' is-verified' : ''}`}
             disabled={!isSealed}
-            aria-label="Place finger or tap fingerprint seal to open the Computer Literacy Day invitation"
+            aria-label="Press and hold fingerprint seal for 1.5 seconds to open the Computer Literacy Day invitation"
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerCancel}
             onPointerCancel={handlePointerCancel}
+            onContextMenu={(e) => e.preventDefault()}
             onKeyDown={handleKeyDown}
             whileHover={
               shouldReduceMotion || !isSealed

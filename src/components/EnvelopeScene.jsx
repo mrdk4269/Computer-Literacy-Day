@@ -7,7 +7,7 @@ import {
   SPRING_TACTILE,
 } from '../motion/tokens';
 
-const HOLD_DURATION_MS = 1500;
+const HOLD_DURATION_MS = 500;
 const EARLY_RELEASE_HINT_MS = 1800;
 
 /**
@@ -86,7 +86,7 @@ function FingerprintGlyph() {
 
 /**
  * Direction B Sealed Envelope with Biometric Fingerprint Seal:
- * Press & hold your finger for 1.5s (or press Enter/Space) on the cobalt
+ * Press & hold your finger for 0.5s (or press Enter/Space) on the cobalt
  * fingerprint seal to scan, verify, unwrap the belly-band, and open the
  * 3D broadsheet envelope.
  */
@@ -336,7 +336,7 @@ export function EnvelopeScene({
       : scanState === 'scanning'
         ? 'SCANNING FINGERPRINT...'
         : showHoldHint
-          ? 'HOLD SEAL FOR 1.5s TO OPEN'
+          ? 'HOLD SEAL FOR 0.5s TO OPEN'
           : 'HOLD FINGER ON SEAL TO OPEN';
 
   return (
@@ -424,7 +424,7 @@ export function EnvelopeScene({
             type="button"
             className={`wax-seal-button${scanState === 'scanning' ? ' is-scanning' : ''}${scanState === 'verified' ? ' is-verified' : ''}`}
             disabled={!isSealed}
-            aria-label="Press and hold fingerprint seal for 1.5 seconds to open the Computer Literacy Day invitation"
+            aria-label="Press and hold fingerprint seal for 0.5 seconds to open the Computer Literacy Day invitation"
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerCancel}

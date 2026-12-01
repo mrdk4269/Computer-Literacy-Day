@@ -252,7 +252,7 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
               className="inv-title event-display-title"
               variants={invitationCoreVariants}
             >
-              Computer Literacy Day
+              World Computer Literacy Day
             </m.h2>
 
             <m.div className="details" variants={invitationCoreVariants}>
@@ -332,10 +332,10 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
             </m.div>
 
             <m.p className="welcome-message" variants={invitationBodyVariants}>
-              Vikash School of Business Management warmly welcomes you to Computer
-              Literacy Day. Join us in celebrating technology, creativity and
-              digital knowledge. Your presence will make this occasion even more
-              special.
+              Vikash School of Business Management warmly welcomes you to World
+              Computer Literacy Day. Join us in celebrating technology,
+              creativity and digital knowledge. Your presence will make this
+              occasion even more special.
             </m.p>
 
             {/* Expandable Program Highlights section */}

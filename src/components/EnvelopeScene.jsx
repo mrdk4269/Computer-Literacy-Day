@@ -367,7 +367,7 @@ export function EnvelopeScene({
               <p className="card-kicker">You are cordially invited</p>
             </div>
             <div className="card-mini-body">
-              <h2>Computer Literacy Day</h2>
+              <h2>World Computer Literacy Day</h2>
               <span className="card-rule short" />
               <p className="card-date">02/12/26</p>
               <p className="card-venue">Convention Hall</p>
@@ -402,7 +402,7 @@ export function EnvelopeScene({
             <span className="band-badge">// INVITATION · CLD-2026</span>
             <p className="band-school">Vikash School of Business Management</p>
             <p className="band-kicker">Welcomes you to</p>
-            <h1 className="band-title">Computer Literacy Day</h1>
+            <h1 className="band-title">World Computer Literacy Day</h1>
 
             <div className="band-meta">
               <span className="band-crest" title="Official school logo placeholder">
@@ -424,7 +424,7 @@ export function EnvelopeScene({
             type="button"
             className={`wax-seal-button${scanState === 'scanning' ? ' is-scanning' : ''}${scanState === 'verified' ? ' is-verified' : ''}`}
             disabled={!isSealed}
-            aria-label="Press and hold fingerprint seal for 0.5 seconds to open the Computer Literacy Day invitation"
+            aria-label="Press and hold fingerprint seal for 0.5 seconds to open the World Computer Literacy Day invitation"
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerCancel}

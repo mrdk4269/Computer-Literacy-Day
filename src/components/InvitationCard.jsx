@@ -263,7 +263,7 @@ export function InvitationCard({ audioStatus, onToggleAudio, onReplayAudio }) {
               <span className="detail-divider" aria-hidden="true" />
               <div className="detail-item">
                 <span className="detail-label">VENUE //</span>
-                <strong className="detail-value">Gallery Hall</strong>
+                <strong className="detail-value">Convention Hall</strong>
               </div>
             </m.div>
 

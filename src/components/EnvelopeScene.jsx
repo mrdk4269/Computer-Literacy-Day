@@ -370,7 +370,7 @@ export function EnvelopeScene({
               <h2>Computer Literacy Day</h2>
               <span className="card-rule short" />
               <p className="card-date">02/12/26</p>
-              <p className="card-venue">Gallery Hall</p>
+              <p className="card-venue">Convention Hall</p>
             </div>
           </div>
 
@@ -414,7 +414,7 @@ export function EnvelopeScene({
                   />
                   <circle cx="14" cy="11.5" r="2.2" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
-                <span>02.12.26 · GALLERY HALL</span>
+                <span>02.12.26 · CONVENTION HALL</span>
               </span>
             </div>
           </div>

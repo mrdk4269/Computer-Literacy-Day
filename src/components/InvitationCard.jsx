@@ -25,15 +25,13 @@ import {
 const COLLEGE_LOGO_SRC = encodeURI('/collage logo/VS.png');
 
 const HIGHLIGHTS = [
-  { code: '01', title: 'Welcoming of Guest' },
-  { code: '02', title: 'Welcome Speech' },
-  { code: '03', title: 'Teachers Address' },
-  { code: '04', title: 'Role Play by BCA 1st Year' },
-  { code: '05', title: 'Speech by Soumya Priyadarshini, Academic Coordinator' },
-  { code: '06', title: 'Speech by Deepak Kumar Nayak, Vice Principal, VSBM' },
-  { code: '07', title: 'Address by Dr. K. Pradhan, Principal, VSBM' },
-  { code: '08', title: 'Cake Cutting' },
-  { code: '09', title: 'Different Tech Competitions and Prize Distribution' },
+  { code: '01', title: "Teachers' Address" },
+  { code: '02', title: 'Guess the Gadget' },
+  { code: '03', title: 'Riddle Challenge' },
+  { code: '04', title: 'Prompt Saga' },
+  { code: '05', title: 'Gaming Zone' },
+  { code: '06', title: 'Guess the Dialogue' },
+  { code: '07', title: 'Guess the Movie Song' },
 ];
 
 /**
